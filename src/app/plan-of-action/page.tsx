@@ -3,9 +3,9 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Plan of Action — Organic Growth | Shubham Goyal",
+  title: "Yearly Growth Plan | Shubham Goyal",
   description:
-    "Annual organic growth plan for 2025 — SEO goals, traffic projections, content categories, product dependencies, and initiative impact.",
+    "Annual growth plan for 2025: traffic and revenue projections, conversion targets, product dependencies and initiative impact.",
 };
 
 export default function PlanOfActionPage() {
@@ -67,7 +67,7 @@ export default function PlanOfActionPage() {
               color: "var(--body-text)",
             }}
           >
-            Plan of Action — Organic Growth 2025
+            Yearly Growth Plan 2025
           </span>
         </div>
       </nav>
@@ -75,8 +75,8 @@ export default function PlanOfActionPage() {
       {/* Embedded content */}
       <div style={{ flex: 1, display: "flex", justifyContent: "center" }}>
         <iframe
-          src="/portfolio/plan-of-action-organic-growth.html"
-          title="Plan of Action — Organic Growth"
+          src="/portfolio-v2/plan-of-action-organic-growth.html"
+          title="Yearly Growth Plan 2025"
           style={{
             width: "100%",
             maxWidth: 1120,
