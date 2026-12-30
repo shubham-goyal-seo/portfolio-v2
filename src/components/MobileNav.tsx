@@ -6,7 +6,6 @@ import { Menu, X, Mail } from "lucide-react";
 const links = [
   { href: "#truemeds", label: "Truemeds" },
   { href: "#dentsu", label: "Dentsu" },
-  { href: "#samples", label: "Work Samples" },
   { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
 ];
