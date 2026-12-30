@@ -164,6 +164,14 @@ export const businessCases = [
   },
 ];
 
+export const aiCitations = [
+  { source: "AI Overview", icon: "G", iconClass: "google", value: "69.1K", delta: "+4", deltaType: "pos" as const, pages: "Pages: 32.6K" },
+  { source: "ChatGPT", icon: "✦", iconClass: "openai", value: "29.5K", delta: "−8.8K", deltaType: "neg" as const, pages: "Pages: 20.2K" },
+  { source: "Perplexity", icon: "※", iconClass: "perplexity", value: "42K", delta: "+2.2K", deltaType: "pos" as const, pages: "Pages: 22.2K" },
+  { source: "Gemini", icon: "✦", iconClass: "gemini", value: "26.8K", delta: "+8.9K", deltaType: "pos" as const, pages: "Pages: 22.1K" },
+  { source: "Copilot", icon: "⬡", iconClass: "copilot", value: "23.8K", delta: "+2.9K", deltaType: "pos" as const, pages: "Pages: 11.9K" },
+];
+
 export const dentsuTopMetrics = [
   { value: "$4M", label: "Quarterly Budgets Guided", context: "By a forecast model I built", color: "blue" as const },
   { value: "24%", label: "Account Revenue Growth", context: "Supported through new-business pitches", color: "green" as const },
