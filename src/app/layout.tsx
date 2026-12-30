@@ -15,9 +15,9 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Shubham Goyal — Organic Growth & PLG Leader",
+  title: "Shubham Goyal | Business Strategy & Growth",
   description:
-    "Portfolio of Shubham Goyal — Organic Growth Lead building scalable growth systems across SEO, product, and AI. Currently at Truemeds.",
+    "Shubham Goyal is a business strategy and growth leader studying for a Full-Time MBA at Imperial Business School. Added $13.1M to ARR and cut CAC by 36% at Truemeds.",
 };
 
 export default function RootLayout({

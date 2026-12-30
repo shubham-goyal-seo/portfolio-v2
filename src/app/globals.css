@@ -460,6 +460,17 @@ ul { list-style: none; }
 .pillar p { font-size: 14px; color: var(--muted); line-height: 1.65; }
 
 /* ============================================================
+   BUSINESS CASES & CLIENT RESULTS
+============================================================ */
+.pillar-grid .pillar { display: flex; flex-direction: column; }
+.bc-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.bc-list > div { display: grid; grid-template-columns: 72px 1fr; gap: 12px; }
+.bc-list dt { font-size: 12px; font-weight: 700; color: var(--body-text); line-height: 1.9; }
+.bc-list dd { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.bc-mets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: auto; }
+.cr-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 16px; }
+
+/* ============================================================
    CASE STUDY CARDS
 ============================================================ */
 .cs-card {
@@ -951,6 +962,7 @@ ul { list-style: none; }
   .pillar-grid, .sent-grid, .proof-grid, .two-col { grid-template-columns: 1fr; }
   .globe-grid { grid-template-columns: repeat(2,1fr); }
   .about-facts { grid-template-columns: repeat(2,1fr); }
+  .cr-grid { grid-template-columns: repeat(2,1fr); }
   .ai-cit-grid { grid-template-columns: repeat(3, 1fr); }
   .bl-grid { grid-template-columns: repeat(2, 1fr); }
   .serp-stats { grid-template-columns: repeat(2, 1fr); }
