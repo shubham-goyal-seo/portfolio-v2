@@ -4,7 +4,7 @@ import ContactForm from "@/components/ContactForm";
 import MobileNav from "@/components/MobileNav";
 import {
   Trophy, TrendingUp, BadgeCheck, GraduationCap,
-  FileText, BarChart3,
+  FileText, BarChart3, Search,
   Mail, Phone, ArrowRight, ExternalLink,
   Briefcase, Users, DollarSign, Globe, Award,
   Sparkles, ChevronRight, Star, Compass, Tag, LineChart, ClipboardList,
@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import {
   siteConfig, heroTags, heroStats, awards, aboutFacts, brands, timeline,
-  truemedsPrimaryMetrics, truemedsSecondaryMetrics, businessCases,
+  truemedsPrimaryMetrics, truemedsSecondaryMetrics, businessCases, aiCitations,
   dentsuTopMetrics, dentsuSecondaryMetrics, dentsuSystems, clientResults,
   workSamples, thoughtLeadership, skillCategories, globalExposure,
 } from "@/data/portfolio";
@@ -249,6 +249,28 @@ export default function Home() {
           <div className="card-plain" style={{ marginTop: 32, padding: "28px 32px" }}>
             <span className="lbl"><TrendingUp size={14} /> Organic growth as one lever</span>
             <p style={{ fontSize: 15, color: "var(--muted)", lineHeight: 1.75 }}>Acquisition ran alongside these decisions. Organic traffic grew 27x, from 0.4M to 10.9M monthly sessions. Rebuilding the website architecture lifted search visibility 10x, while PR programmes and AACI certification took domain authority from 28 to 73.</p>
+          </div>
+
+          <div style={{ marginTop: 48 }} id="ai-search">
+            <span className="lbl"><Sparkles size={14} /> AI Engine Optimization (AEO/GEO)</span>
+            <h2 className="h2" style={{ fontSize: 26, fontFamily: "var(--ff-display)" }}>Truemeds was cited across every major AI search engine</h2>
+            <div style={{ marginTop: 20 }}>
+              <div className="card-plain" style={{ padding: "28px 32px" }}>
+                <p style={{ fontSize: 15, color: "var(--muted)", lineHeight: 1.75, marginBottom: 20 }}>I defined brand citation probability across 3000+ prompts and built AEO/GEO strategies to optimise for next-generation search surfaces. As a result, Truemeds received citations from every major AI search engine.</p>
+                <div className="metric-grid-4" style={{ marginTop: 0 }}>
+                  <div className="mcard" style={{ padding: 16 }}><div className="mn" style={{ fontSize: 22 }}>69.1K</div><div className="ml" style={{ fontSize: 12 }}>Google AI Overview Citations</div></div>
+                  <div className="mcard" style={{ padding: 16 }}><div className="mn mn-green" style={{ fontSize: 22 }}>29.5K</div><div className="ml" style={{ fontSize: 12 }}>ChatGPT Citations</div></div>
+                  <div className="mcard" style={{ padding: 16 }}><div className="mn mn-purple" style={{ fontSize: 22 }}>42K</div><div className="ml" style={{ fontSize: 12 }}>Perplexity Citations</div></div>
+                  <div className="mcard" style={{ padding: 16 }}><div className="mn mn-amber" style={{ fontSize: 22 }}>26.8K</div><div className="ml" style={{ fontSize: 12 }}>Gemini Citations</div></div>
+                </div>
+                <div className="ahrefs-panel">
+                  <div className="ahrefs-panel-header"><span><Search size={14} /> Ahrefs: AI Citations Dashboard</span><span style={{ fontSize: 11, color: "rgba(255,255,255,0.55)" }}>Snapshot</span></div>
+                  <div className="ai-cit-grid">
+                    {aiCitations.map((c) => (<div key={c.source} className="ai-cit-item"><div className="ai-cit-logo"><div className={`ai-cit-logo-icon ${c.iconClass}`}>{c.icon}</div><span className="ai-cit-source">{c.source}</span></div><div className="ai-cit-num" style={{ fontFamily: "var(--ff-display)" }}>{c.value}</div><div className={`ai-cit-delta ${c.deltaType}`}>{c.delta}</div><div className="ai-cit-pages">{c.pages}</div></div>))}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
