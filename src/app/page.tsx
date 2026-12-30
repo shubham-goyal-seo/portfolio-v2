@@ -272,6 +272,17 @@ export default function Home() {
               </div>
             </div>
           </div>
+
+          <div className="card-plain" style={{ marginTop: 32, padding: "28px 32px" }} id="community">
+            <span className="lbl"><Users size={14} /> Community Reputation: Reddit &amp; Quora</span>
+            <p style={{ fontSize: 15, color: "var(--muted)", lineHeight: 1.75, marginBottom: 20 }}>I led a community programme across Quora and 20+ subreddits to improve how people talked about the brand. Sentiment moved from mostly negative to mostly positive.</p>
+            <div className="metric-grid-4" style={{ marginTop: 0 }}>
+              <div className="mcard" style={{ padding: 16 }}><div className="mn" style={{ fontSize: 22 }}>399K+</div><div className="ml" style={{ fontSize: 12 }}>Reddit Views</div></div>
+              <div className="mcard" style={{ padding: 16 }}><div className="mn mn-green" style={{ fontSize: 22 }}>887+</div><div className="ml" style={{ fontSize: 12 }}>Reddit Comments</div></div>
+              <div className="mcard" style={{ padding: 16 }}><div className="mn mn-purple" style={{ fontSize: 22 }}>68</div><div className="ml" style={{ fontSize: 12 }}>Live Reddit Posts</div></div>
+              <div className="mcard" style={{ padding: 16 }}><div className="mn mn-amber" style={{ fontSize: 22 }}>43</div><div className="ml" style={{ fontSize: 12 }}>Live Quora Answers</div></div>
+            </div>
+          </div>
         </div>
       </section>
 
