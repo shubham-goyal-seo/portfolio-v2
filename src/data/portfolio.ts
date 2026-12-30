@@ -200,11 +200,6 @@ export const clientResults = [
   { client: "Amazon Business", value: "186%", label: "Non-branded traffic growth" },
 ];
 
-export const workSamples = [
-  { icon: "BarChart3", title: "Annual Operating Plan", desc: "Competitor landscape, channel forecasts, priority content areas and projected revenue contribution by quarter.", href: "https://docs.google.com/spreadsheets/d/17rFGdnQPVmLyNm34m536YsoW0prdZX-d9ZP-_ue_OfU/edit?usp=drive_link" },
-  { icon: "FileText", title: "Yearly Growth Plan", desc: "Full-year plan for an e-pharmacy: traffic and revenue projections, conversion targets, product and tech dependencies, and initiative impact.", href: "/portfolio-v2/plan-of-action" },
-];
-
 export const thoughtLeadership = [
   {
     tag: "Award", tagColor: "amber",
