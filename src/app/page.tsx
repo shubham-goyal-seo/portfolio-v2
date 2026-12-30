@@ -4,8 +4,8 @@ import ContactForm from "@/components/ContactForm";
 import MobileNav from "@/components/MobileNav";
 import {
   Trophy, TrendingUp, BadgeCheck, GraduationCap,
-  FileText, BarChart3, Search,
-  Mail, Phone, ArrowRight, ExternalLink,
+  BarChart3, Search,
+  Mail, Phone, ExternalLink,
   Briefcase, Users, DollarSign, Globe, Award,
   Sparkles, ChevronRight, Star, Compass, Tag, LineChart, ClipboardList,
   // Skills icons
@@ -20,7 +20,7 @@ import {
   siteConfig, heroTags, heroStats, awards, aboutFacts, brands, timeline,
   truemedsPrimaryMetrics, truemedsSecondaryMetrics, businessCases, aiCitations,
   dentsuTopMetrics, dentsuSecondaryMetrics, dentsuSystems, clientResults,
-  workSamples, thoughtLeadership, skillCategories, globalExposure,
+  thoughtLeadership, skillCategories, globalExposure,
 } from "@/data/portfolio";
 import type { ReactNode } from "react";
 
@@ -64,10 +64,6 @@ const awardIcons: Record<string, ReactNode> = {
   Trophy: <Trophy size={20} />, TrendingUp: <TrendingUp size={20} />,
   BadgeCheck: <BadgeCheck size={20} />, GraduationCap: <GraduationCap size={20} />,
 };
-const fileIcons: Record<string, ReactNode> = {
-  FileText: <FileText size={22} />, BarChart3: <BarChart3 size={22} />,
-};
-
 function MetricCard({ value, label, context, color = "blue", small }: {
   value: string; label: string; context: string; color?: string; small?: boolean;
 }) {
@@ -91,7 +87,7 @@ export default function Home() {
           </a>
           <div className="nav-links">
             <a href="#truemeds">Truemeds</a><a href="#dentsu">Dentsu</a>
-            <a href="#samples">Work Samples</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+            <a href="#skills">Skills</a><a href="#contact">Contact</a>
           </div>
           <a href="#contact" className="nav-cta"><Mail size={14} /> Get in touch</a>
           <MobileNav />
@@ -322,28 +318,8 @@ export default function Home() {
 
       <div className="divider" />
 
-      {/* WORK SAMPLES */}
-      <section className="sec" id="samples">
-        <div className="wrap">
-          <span className="lbl"><FileText size={14} /> Work Samples</span>
-          <h2 className="h2" style={{ fontFamily: "var(--ff-display)" }}>How I plan growth</h2>
-          <p className="sub">Two planning documents from Truemeds that connect market analysis and forecasts to revenue and delivery.</p>
-          <div className="file-list">
-            {workSamples.map((s) => (
-              <a key={s.title} href={s.href} target="_blank" rel="noopener noreferrer" className="file-card">
-                <div className="file-icon">{fileIcons[s.icon]}</div>
-                <div className="file-info"><h5>{s.title}</h5><p>{s.desc}</p></div>
-                <div className="file-arrow"><ArrowRight size={18} /></div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="divider" />
-
       {/* THOUGHT LEADERSHIP */}
-      <section className="sec sec-alt" id="thought-leadership">
+      <section className="sec" id="thought-leadership">
         <div className="wrap">
           <span className="lbl"><Award size={14} /> Recognition &amp; Speaking</span>
           <h2 className="h2" style={{ fontFamily: "var(--ff-display)" }}>Awards and industry engagement</h2>
@@ -362,7 +338,7 @@ export default function Home() {
       <div className="divider" />
 
       {/* SKILLS */}
-      <section className="sec" id="skills">
+      <section className="sec sec-alt" id="skills">
         <div className="wrap">
           <span className="lbl"><Sparkles size={14} /> Skills</span>
           <h2 className="h2" style={{ fontFamily: "var(--ff-display)" }}>Strategy skills, with hands-on analytics and product experience</h2>
@@ -381,7 +357,7 @@ export default function Home() {
       <div className="divider" />
 
       {/* GLOBAL */}
-      <section className="sec sec-alt" id="global">
+      <section className="sec" id="global">
         <div className="wrap">
           <span className="lbl"><Globe size={14} /> Global Exposure</span>
           <h2 className="h2" style={{ fontFamily: "var(--ff-display)" }}>International market experience</h2>
