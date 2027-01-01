@@ -1,113 +1,76 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { Send, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { siteConfig } from "@/data/portfolio";
 
 const ACCESS_KEY = "57ab7526-bd65-4e2a-9cf0-656060350015";
 
 export default function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const sentRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (status === "sent") sentRef.current?.focus();
+  }, [status]);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("loading");
-
-    const form = e.currentTarget;
-    const data = new FormData(form);
+    if (status === "sending") return;
+    const data = new FormData(e.currentTarget);
     data.append("access_key", ACCESS_KEY);
+    setStatus("sending");
 
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: data,
-      });
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data });
       const json = await res.json();
-      if (json.success) {
-        setStatus("success");
-        setMessage("Message sent! I'll get back to you soon.");
-        form.reset();
-      } else {
-        setStatus("error");
-        setMessage(json.message || "Something went wrong. Please try again.");
-      }
+      setStatus(json.success ? "sent" : "failed");
     } catch {
-      setStatus("error");
-      setMessage("Network error. Please try again.");
+      setStatus("failed");
     }
   }
 
+  if (status === "sent") {
+    return (
+      <p ref={sentRef} className="form-sent" role="status" tabIndex={-1}>
+        Thanks, your message is on its way. I’ll reply by email.
+      </p>
+    );
+  }
+
   return (
-    <form onSubmit={handleSubmit} className="contact-form">
+    <form onSubmit={handleSubmit} className="form">
       <input type="hidden" name="subject" value="Portfolio Contact Form Submission" />
       <input type="hidden" name="from_name" value="Portfolio Website" />
 
-      <div className="form-row">
-        <div className="form-group">
-          <label htmlFor="name">Name</label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            required
-            placeholder="Your name"
-            disabled={status === "loading"}
-          />
-        </div>
-        <div className="form-group">
-          <label htmlFor="email">Email</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            required
-            placeholder="you@company.com"
-            disabled={status === "loading"}
-          />
-        </div>
+      <div className="field">
+        <label htmlFor="name">Name</label>
+        <input type="text" id="name" name="name" autoComplete="name" required />
+      </div>
+      <div className="field">
+        <label htmlFor="email">Email</label>
+        <input type="email" id="email" name="email" autoComplete="email" spellCheck={false} required />
+      </div>
+      <div className="field">
+        <label htmlFor="company">Company (optional)</label>
+        <input type="text" id="company" name="company" autoComplete="organization" />
+      </div>
+      <div className="field">
+        <label htmlFor="message">Message</label>
+        <textarea id="message" name="message" rows={5} required />
       </div>
 
-      <div className="form-group">
-        <label htmlFor="company">Company / Role</label>
-        <input
-          type="text"
-          id="company"
-          name="company"
-          placeholder="Company name & your role"
-          disabled={status === "loading"}
-        />
-      </div>
-
-      <div className="form-group">
-        <label htmlFor="msg">Message</label>
-        <textarea
-          id="msg"
-          name="message"
-          required
-          rows={4}
-          placeholder="What would you like to discuss?"
-          disabled={status === "loading"}
-        />
-      </div>
-
-      <button type="submit" className="form-submit" disabled={status === "loading"}>
-        {status === "loading" ? (
-          <><Loader2 size={16} className="spinner" /> Sending...</>
-        ) : (
-          <><Send size={16} /> Send Message</>
-        )}
+      <button type="submit" className="button" aria-disabled={status === "sending"}>
+        {status === "sending" ? "Sending…" : "Send message"}
       </button>
 
-      {status === "success" && (
-        <div className="form-status success">
-          <CheckCircle size={16} /> {message}
-        </div>
-      )}
-      {status === "error" && (
-        <div className="form-status error">
-          <AlertCircle size={16} /> {message}
-        </div>
-      )}
+      <div role="alert">
+        {status === "failed" && (
+          <p className="form-failed">
+            Your message didn’t send. Please email me at{" "}
+            <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
+          </p>
+        )}
+      </div>
     </form>
   );
 }
