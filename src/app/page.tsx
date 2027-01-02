@@ -36,35 +36,37 @@ export default function Home() {
 
       <main id="main" tabIndex={-1}>
         <section className="hero">
-          <div className="wrap hero-inner">
+          <div className="wrap">
             <div className="hero-text">
               <h1>
-                <span className="hero-name">{siteConfig.name}</span>{" "}
-                <span className="hero-pitch">I build growth functions from scratch and tie them to revenue.</span>
+                <span className="sr-only">{siteConfig.name}: </span>
+                I turn business strategy into revenue growth.
               </h1>
               <p>
-                I led an 11-member squad at the health-tech company Truemeds. I’m now studying for an MBA at Imperial
-                Business School and looking for business strategy and growth roles in London and across Europe.
+                At Truemeds, I led an 11-member squad, owned the annual growth operating plan and ran the pricing
+                experiments. I’m now studying for an MBA at Imperial Business School and looking for business strategy
+                and growth roles in London and across Europe.
               </p>
               <div className="actions">
                 <a href="#truemeds" className="button">See my work</a>
                 <a href={siteConfig.cv} download className="button button-outline">Download CV</a>
               </div>
             </div>
-            <div className="portrait">
-              <img src={`${basePath}/shubham-goyal.webp`} alt="Shubham Goyal" width={660} height={660} fetchPriority="high" />
+            <div className="stage">
+              <div className="portrait">
+                <img src={`${basePath}/shubham-goyal.webp`} alt="Shubham Goyal" width={660} height={660} fetchPriority="high" />
+              </div>
+              <dl className="results">
+                {heroResults.map((r) => (
+                  <div key={r.label}>
+                    <dt>{r.label}</dt>
+                    <dd>{r.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </section>
-
-        <dl className="wrap results">
-          {heroResults.map((r) => (
-            <div key={r.label}>
-              <dt>{r.label}</dt>
-              <dd>{r.value}</dd>
-            </div>
-          ))}
-        </dl>
 
         <section id="brands" className="band sun">
           <div className="wrap">
