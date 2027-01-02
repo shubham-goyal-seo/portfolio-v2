@@ -10,6 +10,7 @@ export const siteConfig = {
 };
 
 export const navLinks = [
+  { href: "#brands", label: "Companies" },
   { href: "#truemeds", label: "Truemeds" },
   { href: "#dentsu", label: "Dentsu" },
   { href: "#experience", label: "Experience" },
@@ -20,68 +21,44 @@ export const heroResults = [
   { value: "$13.1M", label: "added to ARR" },
   { value: "36%", label: "lower customer acquisition cost" },
   { value: "2x", label: "checkout conversion" },
+  { value: "$3M", label: "annual budget managed" },
 ];
 
-export type BusinessCase = {
-  title: string;
-  value: string;
-  label: string;
-  question: string;
-  decision: string;
-  result: string;
-  comparison?: { label: string; value: string; share: number }[];
-};
-
-export const leadCases: BusinessCase[] = [
-  {
-    title: "Growing orders with small price cuts",
-    value: "8%",
-    label: "more orders",
-    question: "Could sharper prices on generic substitutes win more orders without giving up margin?",
-    decision: "Ran pricing experiments on generic medicine substitutes, cutting prices 2–3% to undercut competitors while protecting margin.",
-    result: "About 6,400 more orders a month, worth about $1M in annual revenue.",
-  },
-  {
-    title: "Getting more from existing traffic",
-    value: "2x",
-    label: "checkout conversion",
-    question: "How could checkout turn more of the visitors we already had into customers?",
-    decision: "Redesigned the checkout journey through more than 50 A/B tests, using Optimizely and an in-house framework.",
-    result: "Conversion doubled over the course of the programme.",
-    comparison: [
-      { label: "Before", value: "0.7%", share: 50 },
-      { label: "After", value: "1.4%", share: 100 },
-    ],
-  },
-  {
-    title: "Testing brand spend before scaling it",
-    value: "564K",
-    label: "added sessions",
-    question: "Does brand activity create demand we can measure, city by city?",
-    decision: "Led a six-city branding pilot, measured against statistically matched control cities.",
-    result: "The pilot also added about 21,800 app installs.",
-  },
+export const citations = [
+  { engine: "Google AI Overviews", value: 69.1 },
+  { engine: "Perplexity", value: 42 },
+  { engine: "ChatGPT", value: 29.5 },
+  { engine: "Gemini", value: 26.8 },
+  { engine: "Copilot", value: 23.8 },
 ];
 
-export const briefCases = [
-  {
-    title: "Winning back lapsed customers",
-    summary: "Used churn tracking to trigger WhatsApp campaigns for customers who had stopped ordering. Churn fell by 3–4%.",
-  },
-  {
-    title: "Scaling content without adding engineering load",
-    summary: "Built a content management system and an AI-based content engine covering 250,000 pages. Publishing went from 45 minutes to one click.",
-  },
-  {
-    title: "Improving margin through customer education",
-    summary: "Launched “Know Your Medicine” explainer videos. Generic substitution rose 12.8 percentage points and margin rose 8.6.",
-  },
+export type Brand = { name: string; file: string; width: number; height: number };
+
+// Every logo is stored in public/logos, so none depends on another site.
+export const brands: Brand[] = [
+  { name: "Truemeds", file: "truemeds.webp", width: 141, height: 34 },
+  { name: "Amazon Business", file: "amazon.webp", width: 150, height: 24 },
+  { name: "P&G", file: "pg.webp", width: 62, height: 62 },
+  { name: "Microsoft SMB", file: "microsoft.svg", width: 62, height: 62 },
+  { name: "UNICEF UAE", file: "unicef.webp", width: 142, height: 34 },
+  { name: "Marico Fittify", file: "marico.webp", width: 67, height: 58 },
+  { name: "Cult Sport", file: "cultsport.webp", width: 131, height: 37 },
+  { name: "Freecharge", file: "freecharge.webp", width: 114, height: 42 },
+  { name: "HBR Ascend", file: "hbr.webp", width: 131, height: 37 },
+  { name: "Label Ritu Kumar", file: "ritu.webp", width: 84, height: 46 },
+  { name: "SUGAR Cosmetics", file: "sugar.webp", width: 130, height: 37 },
+  { name: "Emami Zanducare", file: "zandu.webp", width: 64, height: 61 },
+  { name: "Fox Star Studios", file: "foxstar.webp", width: 82, height: 55 },
+  { name: "Charlie Banana", file: "charliebanana.webp", width: 72, height: 54 },
+  { name: "PlantX", file: "plantx.webp", width: 140, height: 34 },
+  { name: "Prepaze", file: "prepaze.svg", width: 140, height: 34 },
+  { name: "GREedge", file: "greedge.webp", width: 139, height: 35 },
 ];
 
 export const clientResults = [
   { client: "Freecharge", value: "19x", label: "organic growth for FASTag" },
   { client: "HBR Ascend", value: "295%", label: "organic session growth" },
-  { client: "P&G Shop", value: "211%", label: "organic growth" },
+  { client: "P&G", value: "211%", label: "organic growth for P&G Shop" },
   { client: "GREedge", value: "200%", label: "increase in organic traffic contribution" },
   { client: "Amazon Business", value: "186%", label: "non-branded traffic growth" },
 ];
@@ -123,12 +100,6 @@ export const timeline = [
     company: "BML Munjal University, Gurugram",
     desc: "CGPA 8.23 out of 10. Vice-President of the BMU Savera Club.",
   },
-];
-
-export const clients = [
-  "Amazon Business", "P&G", "Microsoft SMB", "UNICEF UAE", "Marico Fittify", "Freecharge",
-  "HBR Ascend", "Cult Sport", "SUGAR Cosmetics", "Label Ritu Kumar", "Emami Zanducare",
-  "Fox Star Studios", "Charlie Banana", "PlantX", "Prepaze", "GREedge",
 ];
 
 export const recognition = [
