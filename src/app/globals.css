@@ -17,14 +17,14 @@
   --t-body: 1rem;
   --t-lead: 1.25rem;
   --t-h2: 2rem;
-  --t-hero: clamp(2.25rem, 11.2vw, 3.5rem);
+  --t-hero: clamp(2.25rem, 11.2vw, 2.75rem);
 
   --radius: 16px;
   --gap-section: 72px;
   --header: 64px;
 }
 @media (min-width: 960px) {
-  :root { --t-h2: 3rem; --t-hero: 5.5rem; --t-body: 1.0625rem; --gap-section: 112px; --radius: 24px; }
+  :root { --t-h2: 3rem; --t-hero: clamp(3.5rem, 5.8vw, 5.25rem); --t-body: 1.0625rem; --gap-section: 112px; --radius: 24px; }
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -97,42 +97,36 @@ a:hover { color: var(--blue-deep); text-decoration-thickness: 2px; }
 .button:hover { background: #fff; border-color: #fff; color: var(--ink); }
 .button-outline { background: transparent; border-color: #fff; color: #fff; }
 
-/* Opening: centred pitch, then the portrait arch with the results on either side */
+/* Opening: centred pitch with the portrait arch on the right */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.hero { background: var(--blue); overflow: hidden; text-align: center; }
-.hero-text { position: relative; z-index: 1; padding-top: 28px; }
-.hero h1 { color: #fff; font-size: var(--t-hero); line-height: 1; letter-spacing: -0.045em; max-width: 13em; margin-inline: auto; }
-.hero-text > p { margin: 20px auto 0; max-width: 62ch; text-wrap: balance; }
+.hero { --arch: min(70vw, 300px); --ring: 20px; background: var(--blue); overflow: hidden; }
+.hero-inner { display: grid; gap: 32px; }
+.hero-text { padding-top: 28px; text-align: center; }
+.hero h1 { color: #fff; font-size: var(--t-hero); line-height: 1; letter-spacing: -0.045em; }
+.hero-text > p { margin: 20px auto 0; max-width: 56ch; text-wrap: balance; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
-
-.stage { --arch: min(76vw, 320px); --ring: 16px; display: grid; margin-top: 32px; }
-.portrait { position: relative; justify-self: center; width: var(--arch); }
-.portrait::before {
-  content: ""; position: absolute; inset: 14% 0 0; background: var(--saffron); border-radius: 999px 999px 0 0;
-  box-shadow: 0 0 0 var(--ring) var(--blue-light);
-}
+.portrait { position: relative; justify-self: end; align-self: end; width: var(--arch); }
+.portrait::before { content: ""; position: absolute; inset: 14% 0 0; background: var(--saffron); border-radius: 999px 999px 0 0; box-shadow: 0 0 0 var(--ring) var(--blue-light); }
 .portrait img { position: relative; width: 100%; height: auto; }
 
-.results { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; margin-inline: -20px; padding: 36px 20px; background: #fff; }
+.results { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; padding-block: 36px; text-align: center; }
 .results > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .results dd { font-family: var(--ff-display), sans-serif; font-weight: 800; font-size: 2.75rem; line-height: 1; letter-spacing: -0.05em; color: var(--blue); }
 .results dt { margin-top: 8px; color: var(--text); text-wrap: balance; }
 
 @media (min-width: 700px) {
-  .hero-text { padding-top: 40px; }
-  .stage > * { grid-area: 1 / 1; }
-  .portrait { align-self: end; }
-  .results { grid-template: auto auto / 1fr 1fr; grid-auto-flow: column; column-gap: calc(var(--arch) + 48px); align-content: center; margin: 0; padding: 32px 0; background: none; }
-  .results dd { color: #fff; font-size: 3rem; }
-  .results dt { color: #fff; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr) var(--arch); gap: calc(var(--ring) + 24px); padding-right: calc(var(--ring) + 20px); }
+  .hero-text { align-self: center; padding-block: 40px; }
+  .results { grid-template-columns: repeat(4, 1fr); }
 }
 @media (min-width: 960px) {
-  .hero-text { padding-top: 48px; }
+  .hero { --arch: min(32vw, 450px); --ring: 36px; }
+  .hero-inner { gap: calc(var(--ring) + 32px); padding-right: calc(var(--ring) + 48px); }
+  .hero-text { padding-block: 72px; }
   .hero-text > p { margin-top: 24px; font-size: 1.1875rem; }
-  .actions { margin-top: 28px; }
-  .stage { --arch: 400px; --ring: 40px; margin-top: 20px; }
-  .results { gap: 44px calc(var(--arch) + 128px); }
-  .results dd { font-size: 4.75rem; }
+  .actions { margin-top: 32px; }
+  .results { padding-block: 56px; }
+  .results dd { font-size: 4.5rem; }
 }
 
 /* Logos */

@@ -36,7 +36,7 @@ export default function Home() {
 
       <main id="main" tabIndex={-1}>
         <section className="hero">
-          <div className="wrap">
+          <div className="wrap hero-inner">
             <div className="hero-text">
               <h1>
                 <span className="sr-only">{siteConfig.name}: </span>
@@ -52,21 +52,20 @@ export default function Home() {
                 <a href={siteConfig.cv} download className="button button-outline">Download CV</a>
               </div>
             </div>
-            <div className="stage">
-              <div className="portrait">
-                <img src={`${basePath}/shubham-goyal.webp`} alt="Shubham Goyal" width={660} height={660} fetchPriority="high" />
-              </div>
-              <dl className="results">
-                {heroResults.map((r) => (
-                  <div key={r.label}>
-                    <dt>{r.label}</dt>
-                    <dd>{r.value}</dd>
-                  </div>
-                ))}
-              </dl>
+            <div className="portrait">
+              <img src={`${basePath}/shubham-goyal.webp`} alt="Shubham Goyal" width={660} height={660} fetchPriority="high" />
             </div>
           </div>
         </section>
+
+        <dl className="wrap results">
+          {heroResults.map((r) => (
+            <div key={r.label}>
+              <dt>{r.label}</dt>
+              <dd>{r.value}</dd>
+            </div>
+          ))}
+        </dl>
 
         <section id="brands" className="band sun">
           <div className="wrap">
