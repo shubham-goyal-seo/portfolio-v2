@@ -39,8 +39,8 @@ export default function Home() {
           <div className="wrap hero-inner">
             <div className="hero-text">
               <h1>
-                <span className="sr-only">{siteConfig.name}: </span>
-                I turn business strategy into revenue growth.
+                <span className="hero-name">{siteConfig.name}</span>{" "}
+                <span className="hero-pitch">I turn business strategy into revenue growth.</span>
               </h1>
               <p>
                 At Truemeds, I led an 11-member squad, owned the annual growth operating plan and ran the pricing
